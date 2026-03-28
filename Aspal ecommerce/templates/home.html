@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1 style="text-align:center;">Produk Aspal E-Commerce</h1>
+
+<div class="nav">
+    <a href="/home?category=all">Semua</a> |
+    <a href="/home?category=buah">Buah</a> |
+    <a href="/home?category=elektronik">Elektronik</a> |
+    <a href="/home?category=pakaian">Pakaian</a>
+</div>
+
+<div class="products">
+{{ range .products }}
+    <div class="card">
+         {{ if eq .Name "Nanas" }}
+         <img src="/static/images/nanas.jpg">
+         {{ else if eq .Name "Semangka" }}
+         <img src="/static/images/semangka.jpg">
+         {{ else if eq .Name "Anggur" }}
+         <img src="/static/images/anggur.jpg">
+         {{ else if eq .Name "Kamera" }}
+         <img src="/static/images/kamera.jpg">
+         {{ else if eq .Name "HP" }}
+         <img src="/static/images/hp.jpg">
+         {{ else if eq .Name "TV" }}
+         <img src="/static/images/tv.jpg">
+         {{ else if eq .Name "Jersey" }}
+         <img src="/static/images/jersey.jpg">
+         {{ else if eq .Name "Celana Training" }}
+         <img src="/static/images/celana.jpg">
+         {{ else if eq .Name "Jaket" }}
+         <img src="/static/images/jaket.jpg">
+         {{ end }}
+
+        <h3>{{ .Name }}</h3>
+        <p>Rp {{ .Price }}</p>
+
+        <form action="/add-to-cart#cart" method="POST">
+            <input type="hidden" name="id" value="{{ .ID }}">
+            <button type="submit">Masukkan ke Keranjang</button>
+        </form>
+    </div>
+{{ end }}
+</div>
+
+<!-- CART -->
+<div class="cart" id="cart">
+    <h2>Keranjang</h2>
+
+    {{ range $i, $item := .cart }}
+        <p>{{ $item.Name }} - Rp {{ $item.Price }}
+        <a href="/remove-from-cart?index={{ $i }}#cart">Hapus</a></p>
+    {{ end }}
+
+    <h3>Total: Rp {{ .total }}</h3>
+</div>
+
+</body>
+</html>
